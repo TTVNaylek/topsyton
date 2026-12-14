@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting… · Topsyton Studio</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Connecting…</h1>
+<p class="lead">Sending you back to the Topsyton Studio tool on this computer.</p>
+<p>If nothing happens, the tool is not running on this computer.</p>
+</main>
+<script>
+// TikTok sends the owner back here after sign-in; this page only forwards the answer to the tool running on
+// the owner's own computer (127.0.0.1). Nothing is stored or sent anywhere else.
+location.replace("http://127.0.0.1:8765/tiktok/callback" + location.search);
+</script>
+</body>
+</html>
