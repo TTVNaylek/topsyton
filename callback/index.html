@@ -10,13 +10,15 @@
 <body>
 <main>
 <h1>Connecting…</h1>
-<p class="lead">Sending you back to the Topsyton Studio tool on this computer.</p>
-<p>If nothing happens, the tool is not running on this computer.</p>
+<p class="lead">Sending you back to Topsyton Studio.</p>
+<p>If nothing happens, Topsyton Studio is not running.</p>
 </main>
 <script>
-// TikTok sends the owner back here after sign-in; this page only forwards the answer to the tool running on
-// the owner's own computer (127.0.0.1). Nothing is stored or sent anywhere else.
-location.replace("http://127.0.0.1:8765/tiktok/callback" + location.search);
+// TikTok sends the owner back here after sign-in; this page only forwards the answer to Topsyton Studio:
+// studio.naylek.com when the sign-in started there (state "s-..."), else the tool on this computer (127.0.0.1).
+// Nothing is stored or sent anywhere else.
+var st = new URLSearchParams(location.search).get("state") || "";
+location.replace((st.indexOf("s-") === 0 ? "https://studio.naylek.com" : "http://127.0.0.1:8765") + "/tiktok/callback" + location.search);
 </script>
 </body>
 </html>
